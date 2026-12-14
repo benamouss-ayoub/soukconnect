@@ -22,3 +22,5 @@ dist/
 # Fichiers des systèmes d'exploitation
 .DS_Store
 Thumbs.db
+# Configuration locale de VS Code
+.vscode/
