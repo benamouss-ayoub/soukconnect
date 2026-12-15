@@ -17,3 +17,4 @@ target-version = "py312"
 # E/W : style PEP 8 · F : erreurs · I : ordre des imports
 # N : nommage · B : pièges fréquents · UP : syntaxe moderne · SIM : simplifications
 select = ["E", "W", "F", "I", "N", "B", "UP", "SIM"]
+ignore = ["N818"]
