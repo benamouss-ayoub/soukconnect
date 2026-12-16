@@ -16,6 +16,14 @@ class CodePromo:
 
          if not 1 <= self.pourcentage <= 50:
               raise ValueError("Le pourcentage doit être compris entre 1 et 50.")
+         if (
+           not 4 <= len(self.code) <= 20
+           or not self.code.isascii()
+           or not self.code.isalnum()
+            ):
+                  raise ValueError(
+                   "Le code doit contenir entre 4 et 20 lettres ou chiffres."
+             )
 
     def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
         taux = Decimal(self.pourcentage) / Decimal("100")
