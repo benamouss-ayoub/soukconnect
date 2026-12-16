@@ -42,3 +42,12 @@ class CodePromo:
 
         taux = Decimal(self.pourcentage) / Decimal("100")
         return arrondir(sous_total * taux)
+
+@dataclass(frozen=True)
+class RemiseCodePromo:
+    code: CodePromo
+    aujourd_hui: date
+
+    def appliquer(self, montant: Decimal) -> Decimal:
+        montant_reduction = self.code.remise(montant, self.aujourd_hui)
+        return montant - montant_reduction
