@@ -12,7 +12,10 @@ class CodePromo:
     code: str
     pourcentage: int
     def __post_init__(self):
-          object.__setattr__(self, "code", self.code.strip().upper())
+         object.__setattr__(self, "code", self.code.strip().upper())
+
+         if not 1 <= self.pourcentage <= 50:
+              raise ValueError("Le pourcentage doit être compris entre 1 et 50.")
 
     def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
         taux = Decimal(self.pourcentage) / Decimal("100")
