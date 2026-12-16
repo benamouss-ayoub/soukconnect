@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
+from soukconnect.outils import arrondir
 
 @dataclass(frozen=True)
 class CodePromo:
@@ -13,4 +14,5 @@ class CodePromo:
 
     def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
         taux = Decimal(self.pourcentage) / Decimal("100")
-        return sous_total * taux
+        return arrondir(sous_total * taux)
+
