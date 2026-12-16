@@ -18,3 +18,18 @@ python -m venv .venv
 # Linux / macOS        : source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+## Tableau de bord SonarQube
+
+### Capture 1
+![SonarQube - Capture 1](<Capture d’écran 2026-12-16 174007.png>)
+
+### Capture 2
+![SonarQube - Capture 2](<Capture d’écran 2026-12-16 174045.png>)
+
+### Capture 3
+![SonarQube - Capture 3](<Capture d’écran 2026-12-16 174105.png>)
+
+### Capture 4
+![SonarQube - Capture 4](<Capture d’écran 2026-12-16 174125.png>)
+
+
