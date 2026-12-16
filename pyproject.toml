@@ -18,3 +18,10 @@ target-version = "py312"
 # N : nommage · B : pièges fréquents · UP : syntaxe moderne · SIM : simplifications
 select = ["E", "W", "F", "I", "N", "B", "UP", "SIM"]
 ignore = ["N818"]
+[tool.coverage.run]
+source = ["soukconnect"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80

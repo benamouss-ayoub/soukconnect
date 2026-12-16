@@ -1,4 +1,3 @@
-
 """Gestion des codes promotionnels."""
 
 from dataclasses import dataclass
@@ -20,18 +19,10 @@ class CodePromo:
         object.__setattr__(self, "code", self.code.strip().upper())
 
         if not 1 <= self.pourcentage <= 50:
-            raise ValueError(
-                "Le pourcentage doit être compris entre 1 et 50."
-            )
+            raise ValueError("Le pourcentage doit être compris entre 1 et 50.")
 
-        if (
-            not 4 <= len(self.code) <= 20
-            or not self.code.isascii()
-            or not self.code.isalnum()
-        ):
-            raise ValueError(
-                "Le code doit contenir entre 4 et 20 lettres ou chiffres."
-            )
+        if not 4 <= len(self.code) <= 20 or not self.code.isascii() or not self.code.isalnum():
+            raise ValueError("Le code doit contenir entre 4 et 20 lettres ou chiffres.")
 
     def remise(self, sous_total: Decimal, aujourd_hui: date) -> Decimal:
         if self.expire_le is not None and aujourd_hui > self.expire_le:
@@ -42,6 +33,7 @@ class CodePromo:
 
         taux = Decimal(self.pourcentage) / Decimal("100")
         return arrondir(sous_total * taux)
+
 
 @dataclass(frozen=True)
 class RemiseCodePromo:
